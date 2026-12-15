@@ -1,0 +1,498 @@
+/* 1. Basic page design */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    color: #222;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* 2. Main layout */
+.app {
+    display: flex;
+}
+
+/* 3. Sidebar design */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background-color: white;
+    padding: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    color: blue;
+    font-size: 19px;
+    margin-bottom: 40px;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.menu-title {
+    color: gray;
+    font-size: 12px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #555;
+    padding: 13px 10px;
+    margin-top: 7px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar nav a i {
+    width: 22px;
+    margin-right: 5px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav .active {
+    background-color: #e9edff;
+    color: blue;
+}
+
+/* 4. Main content and top bar */
+.main-content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+}
+
+.topbar {
+    background-color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar > p {
+    color: gray;
+    font-size: 13px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile > i {
+    color: gray;
+    font-size: 18px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background-color: #e5eaff;
+    color: blue;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.profile strong {
+    font-size: 13px;
+}
+
+.profile small {
+    display: block;
+    color: gray;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* 5. Page content */
+.page-content {
+    padding: 25px;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.welcome h1 span {
+    color: blue;
+}
+
+.welcome p {
+    color: gray;
+    font-size: 13px;
+}
+
+.add-button {
+    background-color: blue;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* 6. Summary cards */
+.summary-cards {
+    display: flex;
+    gap: 15px;
+}
+
+.card {
+    background-color: white;
+    padding: 18px;
+    width: 25%;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+}
+
+.card p {
+    color: gray;
+    font-size: 13px;
+}
+
+.card h2 {
+    font-size: 23px;
+    margin: 15px 0 8px;
+}
+
+.card small {
+    font-size: 11px;
+}
+
+.green {
+    color: green;
+}
+
+.red {
+    color: #e05252;
+}
+
+/* 7. Two column sections */
+.two-columns {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.section-box {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.section-box h2 {
+    font-size: 17px;
+    margin: 0 0 7px;
+}
+
+.description {
+    color: gray;
+    font-size: 12px;
+    margin-top: 0;
+}
+
+/* 9. Budget section */
+.budget-amount {
+    margin-top: 25px !important;
+    font-size: 24px !important;
+}
+
+.budget-amount small {
+    color: gray;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.progress {
+    height: 8px;
+    background-color: #e8e8e8;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.progress-blue {
+    width: 75%;
+    height: 8px;
+    background-color: blue;
+}
+
+.budget-text {
+    display: flex;
+    justify-content: space-between;
+    color: gray;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.budget-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 13px 0;
+    font-size: 12px;
+}
+
+.budget-row span {
+    color: gray;
+}
+
+/* 10. Recent transactions */
+.transaction {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.transaction-icon {
+    width: 35px;
+    height: 35px;
+    background-color: #eef0ff;
+    color: blue;
+    border-radius: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.transaction-name {
+    flex: 1;
+}
+
+.transaction-name strong {
+    display: block;
+    font-size: 12px;
+}
+
+.transaction-name small {
+    display: block;
+    color: gray;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.transaction > strong {
+    font-size: 12px;
+}
+
+footer {
+    color: gray;
+    text-align: center;
+    font-size: 11px;
+    padding: 20px;
+}
+
+
+/* =========================
+   TRANSACTION FILTER
+========================= */
+
+#filterTransaction {
+    padding: 10px;
+    margin: 10px 5px 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+#filterTransaction {
+    width: 35%;
+}
+
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.delete-button {
+    border: none;
+    background-color: #ffecec;
+    color: #e05252;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.delete-button:hover {
+    background-color: #ffd6d6;
+}
+
+
+/* =========================
+   TRANSACTION MODAL
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+
+.modal-content {
+    background-color: white;
+    width: 400px;
+    max-width: 90%;
+
+    padding: 25px;
+
+    border-radius: 10px;
+}
+
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: blue;
+}
+
+
+.modal-content label {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+
+    padding: 10px;
+
+    margin-top: 5px;
+
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+
+/* =========================
+   FORM BUTTONS
+========================= */
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+.save-button {
+    flex: 1;
+
+    background-color: blue;
+    color: white;
+
+    border: none;
+    padding: 10px;
+
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.cancel-button {
+    flex: 1;
+
+    background-color: #eee;
+    color: #333;
+
+    border: none;
+    padding: 10px;
+
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.save-button:hover {
+    background-color: #0000cc;
+}
+
+
+/* =========================
+   EMPTY MESSAGE
+========================= */
+
+.empty-message {
+    text-align: center;
+    color: gray;
+    padding: 20px;
+}
+
+
+/* =========================
+   BUDGET PROGRESS
+========================= */
+
+.progress-blue {
+    width: 0%;
+    transition: width 0.4s;
+}
+
+
+/* =========================
+   MOBILE DESIGN
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    #filterTransaction {
+        width: 100%;
+    }
+
+    .transaction {
+        flex-wrap: wrap;
+    }
+
+    .transaction-name {
+        min-width: 100px;
+    }
+
+    .delete-button {
+        margin-top: 5px;
+    }
+
+    .modal-content {
+        padding: 18px;
+    }
+
+}
